@@ -2,11 +2,11 @@
     "name": "old-school-dark",
     "displayName": "Old School Dark",
     "description": "Old & Simple Dark Theme 🐉",
-    "version": "0.2.0",
+    "version": "1.0.1",
     "publisher": "MengsangKorn",
     "repository": {
         "type": "git",
-        "url": "https://github.com/mengsangkorn7/old-school-dark"
+        "url": "https://github.com/mkopen/old-school-dark"
     },
     "engines": {
         "vscode": "^1.55.0"
