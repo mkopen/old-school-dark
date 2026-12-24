@@ -4,6 +4,7 @@
     "description": "Old & Simple Dark Theme 🐉",
     "version": "1.0.1",
     "publisher": "MengsangKorn",
+    "icon": "icon.png",
     "repository": {
         "type": "git",
         "url": "https://github.com/mkopen/old-school-dark"

@@ -2101,6 +2101,15 @@
     "breadcrumb.activeSelectionForeground": "#e0e0e0",
     "editorGutter.commentRangeForeground": "#c5c5c5",
     "debugExceptionWidget.background": "#333333",
-    "debugExceptionWidget.border": "#474747"
+    "debugExceptionWidget.border": "#474747",
+    "editorStickyScroll.background": "#252526",
+    "editorStickyScroll.border": "#444444",
+    "editorStickyScrollHover.background": "#2a2d2e",
+    "editorInlayHint.foreground": "#a6a6a6",
+    "editorInlayHint.background": "#ffffff0a",
+    "editorBracketHighlight.foreground1": "#ebeb1e",
+    "editorBracketHighlight.foreground2": "#f54bff",
+    "editorBracketHighlight.foreground3": "#64e6ff",
+    "editorBracketHighlight.unexpectedBracket.foreground": "#f44747"
   }
 }

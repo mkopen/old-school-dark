@@ -4,6 +4,8 @@ All notable changes to the "Old School Dark" extension will be documented in thi
 
 ## 1.0.1 (December 2026)
 
+- Added an icon.
+- Added colors for sticky scroll, inlay hints and bracket pairs, taken from the theme's own palette. Existing colors are unchanged.
 - Updated the repository link to the current GitHub account.
 - Replaced the CSS and JavaScript screenshots with new ones that show the current theme.
 - Corrected the extension's name in this file and added the missing entries.
