@@ -1,7 +1,7 @@
 {
     "name": "old-school-dark",
     "displayName": "Old School Dark",
-    "description": "Old & Simple Dark Theme 🐉",
+    "description": "A simple, old-school dark theme inspired by the macOS Terminal 🐉",
     "version": "1.0.1",
     "publisher": "MengsangKorn",
     "icon": "icon.png",
@@ -15,12 +15,16 @@
     },
     "keywords": [
         "theme",
-        "old",
         "dark",
         "dark-theme",
         "simple",
+        "old",
+        "old school",
+        "oldschool",
+        "classic",
+        "terminal",
         "macos",
-        "default"
+        "mac"
     ],
     "categories": [
         "Themes"
