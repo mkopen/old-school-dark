@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Publishing tools used by .github/workflows/publish.yml. Not part of the theme.",
+  "dependencies": {
+    "@vscode/vsce": "4.1.1",
+    "ovsx": "1.5.0"
+  }
+}

@@ -1,0 +1,98 @@
+# Publishes a new version of the theme to the Microsoft Marketplace and Open VSX.
+#
+# Checks every push to main. If the version in package.json is newer than the live one, the
+# theme is packaged once and both stores wait for approval in the "publish" environment.
+# No tokens are stored: both stores trust this repository, this file name and that environment.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+# A newer push replaces a run that is still waiting, so an approval always covers the latest
+# files. If it interrupts an upload, the new run offers whichever store was missed again.
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read # lets check.mjs confirm that the environment needs approval
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      marketplace: ${{ steps.check.outputs.marketplace }}
+      openvsx: ${{ steps.check.outputs.openvsx }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --prefix .github/publish
+      - id: check
+        run: node .github/publish/check.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: steps.check.outputs.marketplace == 'true' || steps.check.outputs.openvsx == 'true'
+        run: .github/publish/node_modules/.bin/vsce package --out old-school-dark.vsix
+      - if: steps.check.outputs.marketplace == 'true' || steps.check.outputs.openvsx == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: theme
+          path: old-school-dark.vsix
+          if-no-files-found: error
+
+  marketplace:
+    name: Microsoft Marketplace ${{ needs.package.outputs.version }}
+    needs: package
+    if: needs.package.outputs.marketplace == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: publish
+    permissions:
+      contents: read
+      id-token: write # proves to the store that this workflow is publishing
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - &tools
+        run: npm ci --ignore-scripts --prefix .github/publish
+      - &theme
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: theme
+      - run: .github/publish/node_modules/.bin/vsce publish --oidc --packagePath old-school-dark.vsix
+
+  openvsx:
+    name: Open VSX ${{ needs.package.outputs.version }}
+    needs: package
+    if: needs.package.outputs.openvsx == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: publish
+    permissions:
+      contents: read
+      id-token: write # proves to the store that this workflow is publishing
+    steps:
+      - *checkout
+      - *node
+      - *tools
+      - *theme
+      - run: .github/publish/node_modules/.bin/ovsx publish old-school-dark.vsix --trusted-publishing
