@@ -1,24 +1,15 @@
 # Old School Dark
-An old, simple, and timeless dark theme inspired by macOS terminal Basic Default color theme.
+A simple, timeless dark theme for VS Code, inspired by the macOS Terminal's Basic profile, with bright colors on dark gray.
 
 [View on Marketplace](https://marketplace.visualstudio.com/items?itemName=MengsangKorn.old-school-dark)
 
-### Overview
-<img src="./screenshots/thumbnail.png" alt="The VS Code window in Old School Dark, with a file list and Java code" />
-
 ### C
-<img src="./screenshots/c.png" alt="C code in Old School Dark" />
+<img src="./screenshots/c-wide.png" alt="C code in Old School Dark, with green comments, cyan keywords, yellow functions, magenta strings and orange numbers" />
 
 ### Python
-<img src="./screenshots/python.png" alt="Python code in Old School Dark" />
-
-### HTML
-<img src="./screenshots/html.png" alt="HTML code in Old School Dark" />
-
-### CSS
-<img src="./screenshots/css.png" alt="CSS code in Old School Dark" />
+<img src="./screenshots/python-wide.png" alt="Python code in Old School Dark" />
 
 ### JavaScript
-<img src="./screenshots/javaScript.png" alt="JavaScript code in Old School Dark" />
+<img src="./screenshots/javascript-wide.png" alt="JavaScript code in Old School Dark" />
 
 **Enjoy!🙂**
