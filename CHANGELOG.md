@@ -2,6 +2,20 @@
 
 All notable changes to the "Old School Dark" extension will be documented in this file.
 
+## 1.1.0 (December 2026)
+
+- Changed the selection color to blue in the editor and the terminal.
+- Changed the terminal colors to the theme's own palette, with lighter bright colors.
+- Changed the bracket pair colors to white, soft blue and tan.
+- Changed Markdown headings, and tag names in React and XML, to yellow.
+- Added lines are now green and removed lines red in diff files.
+- Invalid code is now red.
+- `true`, `false` and `null` are now orange inside JSON lists too.
+- Added a blue border to the focused input box and a yellow border to the current search match.
+- Made the text of the remote button in the status bar black, so it's easier to read.
+- The status bar now matches the theme when no folder is open.
+- Updated the description, tags and screenshots.
+
 ## 1.0.1 (December 2026)
 
 - Added an icon.
